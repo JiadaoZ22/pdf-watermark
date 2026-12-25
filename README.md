@@ -7,6 +7,15 @@ choose; the default rotation is **45°** and the text repeats across the whole p
 Nothing is uploaded: watermarking is done locally with [pypdf](https://github.com/py-pdf/pypdf)
 and [reportlab](https://www.reportlab.com/) (BSD-licensed).
 
+## Android app
+
+A native Android 17 (API 37) port lives in [`android/`](android/README.md): pick PDFs or a
+folder, type the watermark text, get the same 45° tiled watermark. It asks for **no
+storage or network permission** (system document picker + scoped `MediaStore`/SAF
+outputs), and has **no Service / WorkManager**, so swiping the app away stops everything.
+Build it with `cd android && ./gradlew :app:assembleDebug` (JDK 17, SDK Platform 37.0,
+Build-Tools 37.0.0).
+
 ## Features
 
 - Single PDF file or a whole folder (recursive by default, optional `--no-recursive`)

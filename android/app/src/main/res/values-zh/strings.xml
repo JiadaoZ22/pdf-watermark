@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF 水印</string>
+    <string name="title">PDF 水印</string>
+    <string name="subtitle">完全本地 · 45° 平铺文字 · 只访问你选中的文件</string>
+    <string name="watermark_hint">水印文字（例如：仅供本人保租房申请）</string>
+    <string name="style_note">45° 斜向 · 每页重复平铺 · 不透明度 16%</string>
+    <string name="pick_files">选择 PDF 文件</string>
+    <string name="pick_folder">选择文件夹</string>
+    <string name="cancel">取消</string>
+    <string name="idle_status">当前没有任务。选择若干个 PDF，或选择一个文件夹。</string>
+    <string name="privacy_note">未申请任何存储或网络权限：只读取你亲自选中的文件；文件夹模式仅在你选中的目录内写入 watermarked 子文件夹；从最近任务划掉应用后，所有任务立即停止。</string>
+    <string name="empty_text">请先输入水印文字。</string>
+    <string name="working">正在处理…</string>
+    <string name="done_summary">完成：写入 %1$d 个，跳过 %2$d 个，失败 %3$d 个</string>
+    <string name="cancelled">已取消，不会残留任何后台任务。</string>
+    <string name="files_output_note">副本保存在 Download/PDF-Watermark</string>
+    <string name="folder_output_note">副本保存在所选文件夹内的 watermarked/ 目录</string>
+    <string name="cancelling">正在取消…</string>
+    <string name="failed_prefix">失败：</string>
+    <string name="page_progress">%1$s · 第 %2$d/%3$d 页</string>
+    <string name="err_no_pdf_folder">所选文件夹里没有 PDF 文件。</string>
+    <string name="err_write_folder">无法在该文件夹内创建 watermarked 输出目录。</string>
+    <string name="err_encrypted">受密码保护</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF Watermark</string>
+    <string name="title">PDF Watermark</string>
+    <string name="subtitle">Fully local · 45° tiled text · only touches the files you pick</string>
+    <string name="watermark_hint">Watermark text (e.g. 仅供本人保租房申请)</string>
+    <string name="style_note">45° diagonal · repeated over every page · opacity 16%</string>
+    <string name="pick_files">Pick PDF files</string>
+    <string name="pick_folder">Pick a folder</string>
+    <string name="cancel">Cancel</string>
+    <string name="idle_status">Nothing is running. Choose one or more PDFs, or a folder of PDFs.</string>
+    <string name="privacy_note">No storage or Internet permission. File access is granted only for what you choose, folder mode writes to a “watermarked” subfolder, and swiping the app away stops all work.</string>
+    <string name="empty_text">Please enter a watermark text first.</string>
+    <string name="working">Working…</string>
+    <string name="done_summary">Done: %1$d written, %2$d skipped, %3$d failed</string>
+    <string name="cancelled">Cancelled — nothing is left running.</string>
+    <string name="files_output_note">Copies saved to Download/PDF-Watermark</string>
+    <string name="folder_output_note">Copies saved to watermarked/ inside the folder you picked</string>
+    <string name="cancelling">Cancelling…</string>
+    <string name="failed_prefix">Failed: </string>
+    <string name="page_progress">%1$s · page %2$d/%3$d</string>
+    <string name="err_no_pdf_folder">No PDF files found in the selected folder.</string>
+    <string name="err_write_folder">Cannot create the watermarked output folder there.</string>
+    <string name="err_encrypted">password-protected PDF</string>
+</resources>
