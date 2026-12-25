@@ -45,6 +45,27 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 The Gradle wrapper pins Gradle 9.9.4 and Android Gradle Plugin 9.5.3.
 
+### Signed release build
+
+Release signing reads credentials from `~/.config/pdf-watermark/signing.properties`
+(`0600`, with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`) or from the
+`PDFWM_KEYSTORE`, `PDFWM_STORE_PASSWORD`, `PDFWM_KEY_ALIAS`, `PDFWM_KEY_PASSWORD`
+environment variables. Neither the keystore nor its passwords belong in this repo.
+Without those values `assembleRelease` still builds, just unsigned.
+
+```bash
+./gradlew :app:assembleRelease
+# APK: app/build/outputs/apk/release/app-release.apk (signed with APK Signature Scheme v2)
+apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+Create a keystore once (keep it safe; future updates must use the same key):
+
+```bash
+keytool -genkeypair -keystore ~/.config/pdf-watermark/pdf-watermark-release.jks \
+  -storetype PKCS12 -alias pdfwatermark -keyalg RSA -keysize 4096 -validity 10000
+```
+
 ## UI
 
 - Watermark text field (prefill example `仅供本人保租房申请` in the hint only)

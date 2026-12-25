@@ -1,6 +1,22 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+// Release signing credentials live outside the repo:
+//   ~/.config/pdf-watermark/signing.properties (0600)  — or the PDFWM_* env vars.
+// Never commit the keystore or its passwords.
+val signingPropsFile = File(System.getProperty("user.home"), ".config/pdf-watermark/signing.properties")
+val signingProps = Properties().apply {
+    if (signingPropsFile.isFile) {
+        signingPropsFile.inputStream().use { load(it) }
+    }
+}
+fun signingValue(key: String, env: String): String? =
+    System.getenv(env) ?: signingProps.getProperty(key)
+
+val releaseKeystore = signingValue("storeFile", "PDFWM_KEYSTORE")
 
 android {
     namespace = "com.jiadaoz22.pdfwatermark"
@@ -20,9 +36,23 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    signingConfigs {
+        if (!releaseKeystore.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = signingValue("storePassword", "PDFWM_STORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "PDFWM_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "PDFWM_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (!releaseKeystore.isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
