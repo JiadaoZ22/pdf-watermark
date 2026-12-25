@@ -1,0 +1,28 @@
+[project]
+name = "pdf-watermark"
+version = "0.1.0"
+description = "Fully local PDF watermarking CLI: tiled, rotated (default 45°) text on every page of a file or a folder tree."
+readme = "README.md"
+authors = [
+    { name = "JiadaoZ22", email = "jiadao.zou@outlook.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pypdf>=7.4.2",
+    "reportlab>=5.1.0",
+]
+
+[project.scripts]
+pdfwm = "pdf_watermark.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.12,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
